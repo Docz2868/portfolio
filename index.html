@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Malek Zayani – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* ===== Design tokens ===== */
+:root{--bg:#0F1720;--panel:#16212D;--edge:#263647;--tx:#ECE7DA;--mu:#9AA7B4;--am:#FFB224;--te:#46D6C0;
+--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:Figtree,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg) radial-gradient(#1c2a39 1px,transparent 1px) 0 0/26px 26px;color:var(--tx);font:15px/1.5 var(--fb);overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+.app{display:grid;grid-template-columns:96px 1fr;height:100%;min-height:520px}
+
+/* ===== Navigation rail (the sliding amber block is the "robot") ===== */
+.rail{order:-1;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--edge);background:rgba(15,23,32,.85)}
+.rail ul{list-style:none;padding:0;position:relative;display:flex;flex-direction:column;gap:10px}
+.bot{position:absolute;left:0;top:0;border-radius:14px;background:var(--am);transition:transform .45s cubic-bezier(.6,0,.2,1),width .2s,height .2s;pointer-events:none}
+.nb{position:relative;width:78px;height:60px;border:0;border-radius:14px;background:transparent;color:var(--mu);font:500 10.5px/1 var(--fb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:color .2s}
+.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb:hover{color:var(--tx)}
+.nb[aria-current=true]{color:#1a1200}
+
+/* ===== Views ===== */
+.stage{position:relative;overflow:hidden;min-width:0;min-height:0}
+.view{position:absolute;inset:0;padding:clamp(18px,3vw,38px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s,visibility 0s}
+h2{font:800 clamp(26px,3.2vw,38px)/1.05 var(--fd);letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--mu);margin-bottom:18px;max-width:60ch}
+h3{font:600 15px/1.2 var(--fd);color:var(--am);margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:3px 10px;margin:0 5px 6px 0;border:1px solid var(--edge);border-radius:99px;font-size:12.5px;color:var(--tx);background:#111b26}
+.chip.t{border-color:#2c6b63;color:var(--te)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);color:var(--tx);text-decoration:none;font:600 14px var(--fb);cursor:pointer;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--am);transform:translateY(-2px)}
+.btn.p{background:var(--am);border-color:var(--am);color:#1a1200}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+p+p{margin-top:8px}
+
+/* Home */
+.home{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;min-height:100%}
+h1{font:800 clamp(46px,8.2vw,104px)/.92 var(--fd);letter-spacing:-.035em}
+.role{font:600 clamp(18px,2vw,24px) var(--fd);color:var(--am);margin:16px 0 10px;min-height:1.5em;transition:opacity .3s}
+.lead{color:var(--mu);max-width:48ch;margin-bottom:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.track{width:100%;max-height:70vh}
+
+/* About */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.span2{grid-column:span 2}
+.card li{margin-left:16px}
+
+/* Projects */
+.split{display:grid;grid-template-columns:270px 1fr;gap:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;cursor:pointer;color:var(--tx);font:inherit;transition:border-color .2s,background .2s}
+.tab b{display:block;font:600 16px var(--fd)}
+.tab span{font-size:13px;color:var(--mu)}
+.tab[aria-selected=true]{border-color:var(--am);background:#1b2838}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:6px;background:rgba(255,178,36,.12);color:var(--am);margin-bottom:10px}
+.det h3{margin-top:14px}
+.det h4{font:800 26px/1.1 var(--fd);letter-spacing:-.01em}
+
+/* Hackathons */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hk{position:relative;overflow:hidden;padding:22px}
+.hk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(90deg,var(--am) 0 14px,transparent 14px 26px)}
+.hk h4{font:800 24px/1.1 var(--fd);margin:6px 0 8px}
+.hk .yr{color:var(--te);font-weight:600;font-size:13px}
+
+/* Certificates */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.f{cursor:pointer;font:inherit;font-size:13px;padding:5px 14px;border-radius:99px;border:1px solid var(--edge);background:transparent;color:var(--mu)}
+.f[aria-pressed=true]{background:var(--te);border-color:var(--te);color:#06201c;font-weight:600}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cert{display:flex;flex-direction:column;gap:6px;padding:14px}
+.cert b{font:600 15px/1.25 var(--fd)}
+.cert small{color:var(--mu)}
+.cert a{margin-top:auto;color:var(--am);font-size:13px;font-weight:600}
+
+/* Contact */
+.doc{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.doc svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--am);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.note{font-size:12.5px;color:var(--mu);margin-top:6px}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .app{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .rail{order:2;border-right:0;border-top:1px solid var(--edge);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .rail ul{flex-direction:row;gap:0;width:100%}
+ .rail li{flex:1}
+ .nb{width:100%;height:54px;font-size:10px}
+ .home,.split,.g2,.g3{grid-template-columns:1fr}
+ .span2{grid-column:auto}
+ .g4{grid-template-columns:1fr 1fr}
+ .track{max-height:240px}
+ .tabs{flex-direction:row;overflow-x:auto}.tab{min-width:200px}
+}
+@media (max-width:760px){
+ .app{min-height:0}
+ .view{padding:16px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ h1{font-size:clamp(38px,13vw,56px)}
+ .lead{font-size:14px}
+ .hk{padding:16px}
+ .doc{flex-wrap:wrap}
+ .btn{padding:10px 14px}
+ .nb{padding:0;gap:4px;letter-spacing:-.2px}
+}
+@media (max-width:460px){.g4{grid-template-columns:1fr}.nb{font-size:9px}.nb svg{width:20px;height:20px}.facts .chip{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+
+    <!-- HOME -->
+    <section class="view" id="home" aria-label="Home"><div class="home">
+      <div>
+        <h1>Malek<br>Zayani</h1>
+        <p class="role" id="role" aria-live="off">Software development</p>
+        <p class="lead" id="lead"></p>
+        <div class="facts" id="facts"></div>
+        <div class="cta"><button class="btn p" data-go="2">See my projects</button><button class="btn" data-go="5">Get in touch</button></div>
+      </div>
+      <svg class="track" viewBox="0 0 400 360" role="img" aria-label="Animated line-following robot driving around a track">
+        <path id="trk" d="M40 290 C30 200 170 230 160 140 S120 40 220 50 S340 110 300 190 S370 300 260 312 S90 335 40 290Z" fill="none"/>
+        <use href="#trk" stroke="#263647" stroke-width="26" fill="none"/>
+        <use href="#trk" stroke="#0F1720" stroke-width="21" fill="none"/>
+        <use href="#trk" stroke="#FFB224" stroke-width="2" stroke-dasharray="7 9" fill="none"/>
+        <g><rect x="-11" y="-8" width="22" height="16" rx="4" fill="#46D6C0"/><rect x="-7" y="-11" width="6" height="4" fill="#ECE7DA"/><rect x="-7" y="7" width="6" height="4" fill="#ECE7DA"/><circle cx="8" cy="0" r="2.5" fill="#0F1720"/>
+          <animateMotion id="mo" dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#trk"/></animateMotion></g>
+      </svg>
+    </div></section>
+
+    <!-- ABOUT -->
+    <section class="view" id="about" aria-label="About"><h2>About me</h2><p class="sub">Curious, disciplined and adaptable. I like turning ideas into things that work.</p>
+      <div class="g3" id="aboutGrid"></div></section>
+
+    <!-- PROJECTS -->
+    <section class="view" id="projects" aria-label="Projects"><h2>Projects</h2><p class="sub">Team projects built with AI-assisted tools. Select one to see my role.</p>
+      <div class="split"><div class="tabs" role="tablist" id="tabs"></div><div class="card det" id="det" role="tabpanel"></div></div></section>
+
+    <!-- HACKATHONS -->
+    <section class="view" id="hackathons" aria-label="Hackathons"><h2>Hackathons &amp; competitions</h2><p class="sub">Both done as part of a team.</p>
+      <div class="g2" id="hk"></div></section>
+
+    <!-- CERTIFICATES -->
+    <section class="view" id="certs" aria-label="Certificates"><h2>Certificates</h2><p class="sub">Completed on Coursera. Every card links to its verification page.</p>
+      <div class="filters" id="filters"></div><div class="g4" id="certGrid"></div></section>
+
+    <!-- CV & CONTACT -->
+    <section class="view" id="contact" aria-label="CV and contact"><h2>CV &amp; contact</h2><p class="sub">Download my documents or reach me directly.</p>
+      <div class="g2"><div>
+        <h3>Documents</h3><div id="docs"></div>
+        <p class="note">If a download asks for access, set the Drive file to “Anyone with the link can view”.</p></div>
+        <div><h3>Find me online</h3><div class="links" id="links"></div></div></div></section>
+  </main>
+
+  <nav class="rail" aria-label="Sections"><ul id="navList"><span class="bot" id="bot"></span></ul></nav>
+</div>
+
+<script>
+/* ================== EDIT YOUR CONTENT HERE ================== */
+const C={
+  roles:["Software development","Artificial intelligence","Robotics","Computer systems engineering","Automation"],
+  lead:"Pre-engineering student at MedTech, South Mediterranean University. I build software with AI-assisted tools and want to engineer systems that think and move.",
+  facts:["2nd year at MedTech (SMU)","GPA 3.42 / 4.00","General Secretary, IEEE EMBS Student Branch 2026"],
+  bio:["I’m a second-year pre-engineering student interested in software, AI and robotics. What motivates me most is learning continuously and building things that matter.","Since 2025 I have worked with a freelance development team on websites, AI-powered apps, SaaS products and automation. I use AI-assisted tools, including Claude Code, then review and verify the generated code against project requirements."],
+  edu:{n:"South Mediterranean University (SMU)",d:"MedTech, Pre-engineering studies, 2025–2030. Now in 2nd year."},
+  exp:{n:"AI-assisted technical developer",d:"Freelance development team, 2025–present. Backend contributions with Claude Code on collaborative projects."},
+  langs:["Arabic (native)","French (fluent)","English (fluent)","German (basics)"],
+  code:["Python","Java","C"],
+  skills:["AI-assisted development","Prompt engineering","Backend development","Technical problem-solving"],
+  strengths:["Logical thinking","Problem-solving","Pattern recognition","Teamwork","Communication","Adaptability","Discipline","Continuous learning"],
+  lead2:{n:"General Secretary, IEEE EMBS Student Branch",d:"2026 mandate."},
+  life:["Rocket League player, Rank 4 in Tunisia (2024–2025)","Calisthenics for discipline and perseverance","Football and camping trips for teamwork and planning"],
+  projects:[
+    {n:"Restaurant ERP",s:"Browser-based restaurant management",
+     what:"A browser-based restaurant management system built with a freelance development team.",
+     prob:"Bringing day-to-day restaurant operations into one web-based tool.",
+     role:"I contributed to the project using AI-assisted tools, including Claude Code, and reviewed the generated code against project requirements. I did not write it all independently.",
+     tech:["Claude Code","Browser-based app","Backend"]},
+    {n:"AI Trading Platform",s:"Market analysis and paper trading",
+     what:"An AI-powered trading platform for financial market analysis and paper trading.",
+     prob:"Analysing markets and testing trading ideas without risking real money.",
+     role:"I contributed to backend development with Claude Code. Claude Code generated much of the code; my part was investigating problems, directing the work and verifying results.",
+     tech:["Claude Code","Backend","AI"]},
+    {n:"Websites & backend",s:"Collaborative web projects",
+     what:"Websites built collaboratively with the freelance development team.",
+     prob:"Delivering working client websites with a solid backend.",
+     role:"I contributed to backend development in collaborative projects, using AI-assisted tools and reviewing the output.",
+     tech:["Claude Code","Backend","Teamwork"]}
+  ],
+  github:"https://github.com/Docz2868",
+  hacks:[
+    {n:"IEEEXtreme 19.0",y:"International competition",d:"An international competitive programming competition, and my first. I took part as part of a team.",t:["Teamwork","Algorithmic thinking","Problem-solving","Time pressure"]},
+    {n:"Line Follower Robot Hackathon, TEK-UP",y:"2025",d:"Our team built a line-following robot from scratch.",t:["Robotics","Hands-on engineering","Hardware experimentation","Teamwork"]}
+  ],
+  certs:[
+    {n:"Programming Fundamentals",o:"Duke University",dt:"Oct 19, 2025",t:["Fundamentals"],id:"B08YC5WAQEJA"},
+    {n:"Programming with C",o:"Simplilearn",dt:"Dec 7, 2025",t:["C"],id:"VCBBK422PCAI"},
+    {n:"Python 101: Develop Your First Python Program",o:"Coursera (project)",dt:"Feb 1, 2026",t:["Python"],id:"O4DCHSXJ652Z"},
+    {n:"Python Game Development with Pygame",o:"EDUCBA",dt:"Feb 1, 2026",t:["Python","Pygame"],id:"CFZGX6FT0W2L"},
+    {n:"Python Game Development: Design, Animate & Render",o:"EDUCBA",dt:"Feb 8, 2026",t:["Python","Game dev"],id:"PYWFR528W05G"},
+    {n:"Introduction to Object-Oriented Programming with Java",o:"LearnQuest",dt:"Mar 28, 2026",t:["Java","OOP"],id:"MF2YL5AZL1Z4"},
+    {n:"Object-Oriented Java: Inheritance and Encapsulation",o:"Codio",dt:"Apr 26, 2026",t:["Java","OOP"],id:"CMMJ32W6Y8TG"},
+    {n:"Build Your First GUI App With Java",o:"Coursera (project)",dt:"Apr 28, 2026",t:["Java","GUI"],id:"J8HWL216SWNT"}
+  ],
+  docs:[
+    {n:"Curriculum vitae",d:"PDF, pre-engineering student profile",u:"https://drive.google.com/file/d/1a0xVrVGKSEed212Cbt0DJGaQR9HqkLrY/view?usp=drivesdk"},
+    {n:"Cover letter",d:"PDF, motivational letter",u:"https://drive.google.com/file/d/1o8QiSEoV1SgZzC7TTT_DZVxNh8T2Tz9U/view?usp=drivesdk"}
+  ],
+  email:"malek.zayani@medtech.tn",
+  linkedin:"https://www.linkedin.com/in/malek-zayani"
+};
+/* ================== END OF EDITABLE CONTENT ================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const chips=(a,c="")=>a.map(x=>`<span class="chip ${c}">${x}</span>`).join("");
+const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ projects:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+ hackathons:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+ certs:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ li:'<path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM11 9h4v2c.8-1.3 2.2-2.2 4-2.2 3 0 4 2 4 5V20h-4v-5.5c0-1.3-.5-2.2-1.8-2.2S15 13.200 15 14.500V20h-4z"/>',
+ gh:'<path d="M9 19c-4.300 1.400-4.300-2.500-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/>'};
+const views=[["home","Home"],["about","About"],["projects","Projects"],["hackathons","Hackathons"],["certs","Certificates"],["contact","Contact"]];
+const full={contact:"CV and contact"};
+let cur=-1;
+
+/* ---- Navigation ---- */
+const nl=$("#navList"), bot=$("#bot");
+views.forEach(([id,l],i)=>{const li=document.createElement("li");
+  li.innerHTML=`<button class="nb" aria-label="${full[id]||l}" title="${full[id]||l}">${ic(I[id])}<span>${l}</span></button>`;
+  li.firstChild.onclick=()=>go(i);nl.appendChild(li)});
+const nbs=$$(".nb");
+function place(){const b=nbs[Math.max(cur,0)];bot.style.width=b.offsetWidth+"px";bot.style.height=b.offsetHeight+"px";
+  bot.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+function go(i){if(i<0||i>=views.length||i===cur)return;cur=i;
+  $$(".view").forEach((v,k)=>{v.classList.toggle("on",k===i);v.inert=k!==i;if(k===i)v.scrollTop=0});
+  nbs.forEach((b,k)=>b.setAttribute("aria-current",k===i));place()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(+g.dataset.go)});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key==="ArrowDown"&&e.altKey)go(cur+1);
+  if(e.key==="ArrowLeft"||e.key==="ArrowUp"&&e.altKey)go(cur-1)});
+addEventListener("resize",place);
+
+/* ---- Home ---- */
+$("#lead").textContent=C.lead;$("#facts").innerHTML=chips(C.facts,"t");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(still){const m=$("#mo");m&&m.remove()}
+else{let r=0;setInterval(()=>{const el=$("#role");el.style.opacity=0;setTimeout(()=>{r=(r+1)%C.roles.length;el.textContent=C.roles[r];el.style.opacity=1},300)},2800)}
+
+/* ---- About ---- */
+$("#aboutGrid").innerHTML=`
+ <div class="card span2"><h3>Who I am</h3>${C.bio.map(p=>`<p>${p}</p>`).join("")}</div>
+ <div class="card"><h3>Leadership</h3><b>${C.lead2.n}</b><p>${C.lead2.d}</p></div>
+ <div class="card"><h3>Education</h3><b>${C.edu.n}</b><p>${C.edu.d}</p></div>
+ <div class="card"><h3>Experience</h3><b>${C.exp.n}</b><p>${C.exp.d}</p></div>
+ <div class="card"><h3>Languages</h3>${chips(C.langs)}</div>
+ <div class="card"><h3>Programming</h3>${chips(C.code,"t")}<h3 style="margin-top:8px">Also</h3>${chips(C.skills)}</div>
+ <div class="card"><h3>Strengths</h3>${chips(C.strengths)}</div>
+ <div class="card"><h3>Off the keyboard</h3><ul>${C.life.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+
+/* ---- Projects ---- */
+const tabs=$("#tabs"),det=$("#det");
+C.projects.forEach((p,i)=>{const b=document.createElement("button");b.className="card tab";b.setAttribute("role","tab");
+  b.innerHTML=`<b>${p.n}</b><span>${p.s}</span>`;b.onclick=()=>pick(i);tabs.appendChild(b)});
+function pick(i){const p=C.projects[i];$$(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k===i));
+  det.innerHTML=`<span class="badge">AI-assisted with Claude Code</span><h4>${p.n}</h4><p style="margin-top:6px">${p.what}</p>
+  <h3>Problem it addresses</h3><p>${p.prob}</p><h3>My contribution</h3><p>${p.role}</p>
+  <h3>Technologies</h3>${chips(p.tech,"t")}
+  <div style="margin-top:14px"><a class="btn" href="${C.github}" target="_blank" rel="noopener">${ic(I.gh)}More on my GitHub</a></div>`}
+pick(0);
+
+/* ---- Hackathons ---- */
+$("#hk").innerHTML=C.hacks.map(h=>`<article class="card hk"><span class="yr">${h.y}</span><h4>${h.n}</h4><p style="margin-bottom:12px">${h.d}</p>${chips(h.t)}</article>`).join("");
+
+/* ---- Certificates ---- */
+const tags=["All",...new Set(C.certs.map(c=>c.t[0]))],fl=$("#filters");
+tags.forEach((t,i)=>{const b=document.createElement("button");b.className="f";b.textContent=t;b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{$$(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(t)};fl.appendChild(b)});
+function draw(t){$("#certGrid").innerHTML=C.certs.filter(c=>t==="All"||c.t[0]===t).map(c=>
+ `<article class="card cert"><div>${chips(c.t,"t")}</div><b>${c.n}</b><small>${c.o} · ${c.dt}</small>
+  <a href="https://coursera.org/verify/${c.id}" target="_blank" rel="noopener">Verify certificate</a></article>`).join("")}
+draw("All");
+
+/* ---- CV & Contact ---- */
+$("#docs").innerHTML=C.docs.map(d=>`<div class="card doc">${ic(I.file)}<div style="flex:1"><b>${d.n}</b><p style="color:var(--mu);font-size:13px">${d.d}</p></div>
+ <a class="btn p" href="${d.u}" target="_blank" rel="noopener">Open</a></div>`).join("");
+$("#links").innerHTML=`
+ <a class="btn" href="${C.linkedin}" target="_blank" rel="noopener">${ic(I.li)}LinkedIn</a>
+ <a class="btn" href="${C.github}" target="_blank" rel="noopener">${ic(I.gh)}GitHub</a>
+ <a class="btn" href="mailto:${C.email}" target="_blank" rel="noopener">${ic(I.mail)}${C.email}</a>
+ <button class="btn" id="cp">Copy email address</button><p class="note" id="cpn" role="status"></p>`;
+$("#cp").onclick=async()=>{const n=$("#cpn");
+  try{await navigator.clipboard.writeText(C.email);n.textContent="Email copied."}
+  catch(e){const t=document.createElement("textarea");t.value=C.email;document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");n.textContent="Email copied."}catch(_){n.textContent="Copy failed. Select the address above instead."}t.remove()}};
+
+go(0);
+</script>
+</body>
+</html>
